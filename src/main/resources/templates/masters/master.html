@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>管理者ログイン</title>
+<link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+	<h1>管理者ログイン</h1>
+
+
+	 
+	<form action="/masters/masterlogin" method="post">
+		
+		<div class="form-card">
+		<label>管理者用ID</label>
+		    <input type="text" name="master_id"required />
+		</div>	
+		
+		<div class="form-card">
+	    <label>パスワード</label>
+	    <input type="password" name="master_password"required>
+	 	</div>
+		<button type="submit">ログイン</button>
+		<!-- エラーメッセージ -->
+					<div th:if="${error}" style="color:red;">
+					    <span th:text="${error}"></span>
+					</div><br>
+	</form>
+		 
+	
+		<a class="back-link" href="/masters">戻る</a>
+
+</body>
+</html>

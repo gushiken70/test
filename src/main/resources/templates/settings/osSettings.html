@@ -1,0 +1,28 @@
+<link rel="stylesheet" th:href="@{/css/edit-settings.css}">
+
+<div class="master-page">
+  <div class="container">
+	<h1>OSマスタ更新</h1>
+    <div class="form-card">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <label class="category">OSマスタ：</label>
+        <form th:action="@{'/masters/add-techmaster/OS'}" method="post">
+          <input type="text" name="name" required />
+          <button type="submit">追加</button>
+        </form>
+      </div>
+      <div class="tool-group">
+        <label th:each="os : ${operatingSystems}">
+          <span th:text="${os.tech_name}"></span>
+          <div class="action-buttons">
+            <button type="button" class="edit-btn" 
+                    th:onclick="'location.href=\'/masters/edit-techmaster/' + ${os.tech_id} + '\';'">編集</button>
+            <button type="button" class="delete-btn" 
+                    th:attr="data-id=${os.tech_id}" onclick="passCheck(this)">削除</button>
+          </div>
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+<script th:src="@{/js/deletePassCheck.js}"></script>

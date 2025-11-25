@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>社員情報照会</title>
+<link rel="stylesheet" th:href="@{/css/list.css}">
+</head>
+<body>
+	<h1>削除リスト</h1>
+	
+	<p>
+		<label><strong>社員情報検索:</strong></label>
+		<input type="text" id="searchInput" placeholder="社員ID または 名前">
+		<button id="searchBtn">検索</button>
+	</p>
+ 
+	<table>
+	    <thead>
+	        <tr>
+	            <th>ID</th>
+	            <th>名前</th>
+	            <th>役職＆役割</th>
+	            <th>資格</th>
+	            <th>経験年数</th>
+	            <th>操作</th>
+	        </tr>
+	    </thead>
+	    <tbody id="employeeTableBody">
+	        <tr th:each="emp : ${employees}">
+	            <td class="nobr" th:text="${emp.employee_id}"></td>
+	            <td class="nobr" th:text="${emp.name}"></td>
+	            <td th:text="|${emp.projectType} : ${emp.erole}|"></td>
+	            <td style="white-space: pre-line;" th:text="${emp.skill}"></td>
+	            <td th:text="${emp.years}"></td>
+	            <td>
+					<!-- 🧩 非同期復元ボタン -->
+					<a href="#"
+						                   class="restore-link"
+						                   th:data-id="${emp.employee_id}"
+						                   th:data-name="${emp.name}"
+						                   onclick="return restoreEmployee(this);">復元</a> <br>
+	                <a href="#"
+	                   class="delete-link"
+	                   th:data-id="${emp.employee_id}"
+	                   th:data-name="${emp.name}"
+	                   onclick="return confirmDelete(this);">削除</a>
+	            </td>
+	        </tr>
+	    </tbody>
+	</table><br>
+ 
+	<script>
+	// 🔍 検索機能（そのまま）
+	document.getElementById('searchBtn').addEventListener('click', function() {
+		console.log("検索ボタン押されました");
+		const query = document.getElementById('searchInput').value;
+ 
+		fetch(`/masters/trash-search?query=${encodeURIComponent(query)}`)
+			.then(response => response.json())
+			.then(data => {
+				const tbody = document.getElementById('employeeTableBody');
+				tbody.innerHTML = '';
+ 
+				data.forEach(emp => {
+					const row = document.createElement('tr');
+					row.innerHTML = `
+						<td class="nobr">${emp.employee_id}</td>
+						<td class="nobr">${emp.name}</td>
+						<td>${emp.projectType} : ${emp.erole}</td>
+						<td style="white-space: pre-line;">${emp.skill}</td>
+						<td>${emp.years}</td>
+						<td>
+							<a href="/employees/skillsheet/${emp.employee_id}" class="edit-link">参照</a> <br>
+							<a href="#" class="delete-link"
+							   data-id="${emp.employee_id}"
+							   data-name="${emp.name}"
+							   onclick="return confirmDelete(this);">削除</a>
+						</td>
+					`;
+					tbody.appendChild(row);
+				});
+			});
+	});
+ 
+	// 🗑 削除処理（非同期＋画面遷移なし）
+	function confirmDelete(element) {
+		const id = element.getAttribute('data-id');
+		const name = element.getAttribute('data-name');
+ 
+		if (!confirm(`${name} のスキルシートを削除しますか？`)) {
+			return false;
+		}
+ 
+		fetch(`/masters/deleteMaster/${id}`, {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json'
+			},
+			body: JSON.stringify({ id: id }) // 必要ならサーバ側で受け取れるようにする
+		})
+		.then(response => {
+			if (!response.ok) throw new Error('HTTPエラー');
+			return response.json(); // Boolean を受け取る
+		})
+		.then(result => {
+			if (result === true) {
+				const row = element.closest('tr');
+				if (row) row.remove();
+				alert(`${name} のデータを削除しました`);
+			} else {
+				alert('削除に失敗しました');
+			}
+		})
+		.catch(err => {
+			console.error(err);
+			alert('削除中にエラーが発生しました');
+		});
+ 
+		return false; // 画面遷移防止
+	}
+	
+	// ♻ 復元処理（非同期）
+	function restoreEmployee(element) {
+		const id = element.getAttribute('data-id');
+		const name = element.getAttribute('data-name');
+	 
+		if (!confirm(`${name} のデータを復元しますか？`)) {
+			return false;
+		}
+	 
+		fetch(`/masters/restore/${id}`, {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' }
+		})
+		.then(response => {
+			if (!response.ok) throw new Error('HTTPエラー');
+			return response.json();
+		})
+		.then(result => {
+			if (result === true) {
+				const row = element.closest('tr');
+				if (row) row.remove();
+				alert(`${name} を復元しました`);
+			} else {
+				alert('復元に失敗しました');
+			}
+		})
+		.catch(error => {
+			console.error(error);
+			alert('通信エラーが発生しました');
+		});
+	 
+		return false; // 画面遷移防止
+	}
+	</script>
+</body>
+</html>
+ 

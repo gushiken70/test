@@ -1,0 +1,220 @@
+<link rel="stylesheet" th:href="@{/css/toggle.css}">
+<body>
+
+	<div class="settings-tab">
+	<h1>ツールマスタ表示設定</h1>
+
+		<br>
+	    <!-- コミュニケーションツール -->
+		<label class="category">コミュニケーションツール： </label>
+		
+		<div class="tool-group com">
+		  <label th:each="com : ${comTools}" 
+		         class="item-label" 
+		         th:attr="data-tool-name=${com.tool_name}">
+		         
+		    <span th:text="${com.tool_name}"></span>
+
+		    <div class="setting-container">
+		      <label class="switch">
+		        <input type="checkbox"
+		               class="toggleSwitch"
+		               th:attr="id='toggleSwitch-' + ${com.tool_name}" />
+		        <span class="slider"></span>
+		      </label>
+		      <span class="status"
+		            th:attr="id='statusText-' + ${com.tool_name}">読み込み中...</span>
+		    </div>
+		    
+		  </label>
+		</div>
+		
+		
+		<br>
+		<!-- ファイル共有ツール -->
+		<label class="category">ファイル共有ツール：</label>
+		
+	    <div class="tool-group file">
+		  <label th:each="file : ${fileTools}" 
+		         class="item-label" 
+		         th:attr="data-tool-name=${file.tool_name}">
+		         
+		    <span th:text="${file.tool_name}"></span>
+			
+			    <div class="setting-container">
+		      <label class="switch">
+		        <input type="checkbox"
+		               class="toggleSwitch"
+		               th:attr="id='toggleSwitch-' + ${file.tool_name}" />
+		        <span class="slider"></span>
+		      </label>
+		      <span class="status"
+		            th:attr="id='statusText-' + ${file.tool_name}">読み込み中...</span>
+		    </div>
+		    
+		  </label>
+		</div>
+		
+		
+		<br>
+	    <!-- その他プロジェクト管理ツール -->
+		<label class="category">その他プロジェクト管理ツール：</label>
+		
+	    <div class="tool-group prext">
+		  <label th:each="prext : ${prextTools}" 
+		         class="item-label" 
+		         th:attr="data-tool-name=${prext.tool_name}">
+		         
+		    <span th:text="${prext.tool_name}"></span>
+			
+			    <div class="setting-container">
+		      <label class="switch">
+		        <input type="checkbox"
+		               class="toggleSwitch"
+		               th:attr="id='toggleSwitch-' + ${prext.tool_name}" />
+		        <span class="slider"></span>
+		      </label>
+		      <span class="status"
+		            th:attr="id='statusText-' + ${prext.tool_name}">読み込み中...</span>
+		    </div>
+		    
+		  </label>
+		</div>
+		
+		
+		<br>
+	    <!-- 開発関連ツール -->
+		<label class="category">開発関連ツール：</label>
+		
+	    <div class="tool-group connection">
+		  <label th:each="connection : ${connectionTools}" 
+		         class="item-label" 
+		         th:attr="data-tool-name=${connection.tool_name}">
+		         
+		    <span th:text="${connection.tool_name}"></span>
+			
+			    <div class="setting-container">
+		      <label class="switch">
+		        <input type="checkbox"
+		               class="toggleSwitch"
+		               th:attr="id='toggleSwitch-' + ${connection.tool_name}" />
+		        <span class="slider"></span>
+		      </label>
+		      <span class="status"
+		            th:attr="id='statusText-' + ${connection.tool_name}">読み込み中...</span>
+		    </div>
+		    
+		  </label>
+		</div>
+		
+		
+		<br>
+	    <!-- その他ツール -->
+		<label class="category">その他ツール：</label>
+		
+	    <div class="tool-group ext">
+		  <label th:each="ext : ${extTools}" 
+		         class="item-label" 
+		         th:attr="data-tool-name=${ext.tool_name}">
+		         
+		    <span th:text="${ext.tool_name}"></span>
+			
+			    <div class="setting-container">
+		      <label class="switch">
+		        <input type="checkbox"
+		               class="toggleSwitch"
+		               th:attr="id='toggleSwitch-' + ${ext.tool_name}" />
+		        <span class="slider"></span>
+		      </label>
+		      <span class="status"
+		            th:attr="id='statusText-' + ${ext.tool_name}">読み込み中...</span>
+		    </div>
+		    
+		  </label>
+		</div>
+		
+
+<br><br>
+<h1>言語/OS/DBマスタ表示設定</h1>
+
+<br>
+<!-- 言語 -->
+<label class="category">言語：</label>
+
+<div class="tech-group languages">
+  <label th:each="language : ${languages}" 
+         class="item-label-tech" 
+         th:attr="data-tech-name=${language.tech_name}">
+         
+    <span th:text="${language.tech_name}"></span>
+
+    <div class="setting-container">
+      <label class="switch">
+        <input type="checkbox"
+               class="toggleSwitch-tech"
+               th:attr="id='toggleSwitch-' + ${language.tech_name}" />
+        <span class="slider"></span>
+      </label>
+      <span class="status-tech"
+            th:attr="id='statusText-' + ${language.tech_name}">読み込み中...</span>
+    </div>
+    
+  </label>
+</div>
+
+<br>
+<!-- OS -->
+<label class="category">OS：</label>
+
+<div class="tech-group OS">
+  <label th:each="os : ${operatingSystems}" 
+         class="item-label-tech" 
+         th:attr="data-tech-name=${os.tech_name}">
+         
+    <span th:text="${os.tech_name}"></span>
+
+    <div class="setting-container">
+      <label class="switch">
+        <input type="checkbox"
+               class="toggleSwitch-tech"
+               th:attr="id='toggleSwitch-' + ${os.tech_name}" />
+        <span class="slider"></span>
+      </label>
+      <span class="status-tech"
+            th:attr="id='statusText-' + ${os.tech_name}">読み込み中...</span>
+    </div>
+    
+  </label>
+</div>
+
+<br>
+<!-- DB -->
+<label class="category">DB：</label>
+
+<div class="tech-group DB">
+  <label th:each="db : ${databases}" 
+         class="item-label-tech" 
+         th:attr="data-tech-name=${db.tech_name}">
+         
+    <span th:text="${db.tech_name}"></span>
+
+    <div class="setting-container">
+      <label class="switch">
+        <input type="checkbox"
+               class="toggleSwitch-tech"
+               th:attr="id='toggleSwitch-' + ${db.tech_name}" />
+        <span class="slider"></span>
+      </label>
+      <span class="status-tech"
+            th:attr="id='statusText-' + ${db.tech_name}">読み込み中...</span>
+    </div>
+    
+  </label>
+</div>
+</div>
+
+
+<script th:src="@{/js/toggle-tool.js}"></script>
+<script th:src="@{/js/toggle-tech.js}"></script>
+</body>
+</html>

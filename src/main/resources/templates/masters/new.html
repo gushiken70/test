@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>社員登録</title>
+    <link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+<h1>社員登録フォーム</h1>
+
+<form action="/masters" method="post">
+	
+	<div class="form-card">
+		
+		<!-- 社員番号 -->
+		<label>※社員番号</label>
+	    		<input type="text" name="employee_id" required />
+				<!-- エラーメッセージ -->
+							<div th:if="${errorMessage}" style="color:red;">
+							    <span th:text="${errorMessage}"></span><br>
+							</div>
+		<!-- 名前 -->
+		<label>※名前</label>
+			<input type="text" name="name" required><br>
+			<!-- エラーメッセージ -->
+										<div th:if="${errorNameMessage}" style="color:red;">
+										    <span th:text="${errorMessage}"></span><br>
+										</div>
+	</div>
+	
+	<div class="form-card">
+				
+		<!-- 生年月日 -->
+		<label>※生年月日</label>
+			<input type="date" name="Birthday" required><br>
+			
+		<!-- 入社日 -->	
+		<label>※入社日</label>
+			<input type="date" name="employye_join" required><br>
+			
+	</div>
+	
+	
+    <button type="submit">登録</button>
+	
+	<!-- 「更新」ボタン と 「一覧に戻る」ボタン -->
+	<div id="fixed-buttons">
+		<button type="submit" class="btn update-btn">登録</button>
+		<a class="btn back-btn" href="/masters/all-list">一覧に戻る</a>
+	</div>
+	
+</form>
+ 
+<a class="back-link" href="/masters/all-list">戻る</a>
+ 
+</body>
+</html>

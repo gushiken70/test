@@ -1,0 +1,172 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f9fa;
+    margin: 10px;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+section {
+    margin-bottom: 20px;
+}
+
+/* カード風コンテナ */
+.card, .card2 {
+    background-color: #fff;
+    padding: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.card2 { max-width: 25%; }
+
+.card2 table {
+    border-collapse: collapse;
+    line-height: 1.1;
+}
+
+.card2 table th,
+.card2 table td {
+    padding: 2px 0;
+    line-height: 1.1;
+}
+
+/* テーブル共通 */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 5px;
+}
+
+th, td {
+    padding: 8px 6px;
+    vertical-align: top;
+    font-size: 15px;
+    line-height: 1.3;
+    word-break: keep-all;
+    white-space: pre-line;
+    max-width: 400px;
+    border: 1px solid #ccc;
+}
+
+th {
+    background-color: #546a7b;
+    color: white;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* ボタン風リンク */
+.btn, .top-right-buttons .new-link, .top-right-buttons .back-link {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    text-decoration: none;
+    margin-right: 4px;
+    color: white;
+}
+
+.btn-blue { background-color: #007bff; }
+.btn-blue:hover { background-color: #0056b3; }
+.btn-green { background-color: #28a745; }
+.btn-green:hover { background-color: #218838; }
+.btn-red { background-color: #dc3545; }
+.btn-red:hover { background-color: #b52a37; }
+
+.top-right-buttons {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+    z-index: 1000;
+}
+
+.top-right-buttons .new-link { background-color: #28a745; padding: 6px 10px; margin: 0 !important; }
+.top-right-buttons .new-link:hover { background-color: #218838; }
+.top-right-buttons .back-link { background-color: #007bff; padding: 6px 10px; margin: 0 !important; }
+.top-right-buttons .back-link:hover { background-color: #0056b3; }
+
+/* 編集・削除リンク */
+.edit-link { color: #007bff; font-size: 14px; }
+.edit-link:hover { text-decoration: underline; }
+.delete-link { color: #dc3545; font-size: 14px; }
+.delete-link:hover { text-decoration: underline; }
+
+/* 共通改行・折返し */
+.nobr { white-space: nowrap; }
+.project-work, .project-achievement, .profile, .specialty, .hobby, .pr { overflow-wrap: break-word; }
+
+/* セクション別テーブル */
+.employee-basic .basic-table td.role,
+.employee-basic .basic-table td.skill,
+.employee-basic .basic-table td.experience { }
+
+.employee-profile .profile-table td.specialty,
+.employee-profile .profile-table td.hobby,
+.employee-profile .profile-table td.pr { }
+
+.employee-tools .tools-table td.communication,
+.employee-tools .tools-table td.file,
+.employee-tools .tools-table td.project-mgmt,
+.employee-tools .tools-table td.dev,
+.employee-tools .tools-table td.other { }
+
+/* 開発環境 / 経験年数 */
+.employee-languages .languages-table td.language { }
+
+/* プロジェクトテーブル */
+.employee-projects .projects-table {
+    overflow-x: auto;
+    min-width: 1200px;
+}
+
+.employee-projects .projects-table td,
+.employee-projects .projects-table th { vertical-align: middle; }
+
+.employee-projects .projects-table tbody tr {
+    border-bottom: 1px solid #ccc;
+}
+
+.employee-projects .projects-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+.employee-projects .projects-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* プロジェクト個別列 */
+.employee-projects .projects-table td.action,
+.employee-projects .projects-table td.no,
+.employee-projects .projects-table td.period,
+.employee-projects .projects-table td.work,
+.employee-projects .projects-table td.role-scale,
+.employee-projects .projects-table td.process,
+.employee-projects .projects-table td.tech,
+.employee-projects .projects-table td.tools,
+.employee-projects .projects-table td.remark { }
+
+.employee-projects .projects-table td.process span { display: block; }
+
+.employee-projects .projects-table td.tech .tech-category,
+.employee-projects .projects-table td.tools .tool-category { font-weight: bold; }
+
+.employee-projects .projects-table td.tech .tech-item,
+.employee-projects .projects-table td.tools .tool-item { display: block; }
+
+/* 特記事項 */
+.employee-projects .projects-table td.remark .project-achievement {
+    white-space: pre-line;          /* 改行を反映 */
+    overflow-wrap: break-word;      /* 長文や ・ も折返す */
+    padding: 4px 6px;               /* 読みやすい余白 */
+    display: block;                 /* テキストブロック化 */
+    word-break: break-word;         /* 英数字も折返し可能 */
+    line-height: 1.4;               /* 行間を少し広くして見やすく */
+}

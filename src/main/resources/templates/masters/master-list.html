@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>管理者一覧</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<h1>管理者一覧</h1>
+		<p><a class="btn btn-blue" href="javascript:history.back()">戻る</a></p>
+
+		<!-- 社員情報 -->
+		<section class="card">
+		    <label><strong>管理者情報:</strong></label>
+		    <table>
+		        <tr>
+		            <th>名前</th>
+		            <th>ID</th>
+					<th>操作</th>
+		        </tr>
+		        <tr th:each="master : ${master}">
+					<td th:text="${master.master_name}"></td>
+		            <td th:text="${master.master_id}"></td>		            
+					<td>
+<!--				   		<a th:href="@{'/masters/master-edit/' + ${master.master_id}}" class="edit-link">参照</a> <br>
+				 		<a th:href="@{'/masters/master-delete/' + ${master.master_id}}" class="delete-link"
+				       onclick="return confirm('削除しますか？');">削除</a>
+ -->
+						<input type="button" value="削除"  th:attr="data-id=${master.master_id}" onclick="passCheck(this)"><br>
+					</td>
+				</tr>
+		    </table>
+			<!--エラーメッセージ-->
+			<div th:if="${errorMessage}" style="color:red;">
+			   <span th:text="${errorMessage}"></span>
+			</div>
+		</section>
+		
+		<!--<script>
+		    function passCheck(button) {
+		        const master_id = button.getAttribute("data-id");
+		        let input = window.prompt("削除コードを入力してください", "");
+		        /*if (input !== "") {
+		            location.href = "/masters/master-delete/" + master_id + "/" + input;
+		        } else {
+		            alert("削除コードが違います");
+		        }*/
+				
+				if (location.href = "/masters/master-delete/" + master_id + "/" + input) {
+						alert("削除しました");
+				 } else {
+					 	alert("削除コードが違います");
+				 }
+		    }
+		</script>-->
+		<script>
+		    function passCheck(button) {
+		        const master_id = button.getAttribute("data-id");
+		        const input = window.prompt("削除コードを入力してください", "");
+
+		        if (input !== null && input.trim() !== "") {
+		            fetch(`/masters/master-delete/${master_id}/${input}`)
+		                .then(response => response.json())
+		                .then(result => {
+		                    if (result === true) {
+		                        alert("削除しました");
+		                        location.reload(); // またはリダイレクトなど
+		                    } else {
+		                        alert(" '削除コードが違います' または '自身を削除できません' ");
+		                    }
+		                })
+		                .catch(error => {
+		                    alert("通信エラーが発生しました");
+		                    console.error(error);
+		                });
+		        } else {
+		            alert("削除コードが入力されていません");
+		        }
+		    }
+		</script>
+</body>
+</html>

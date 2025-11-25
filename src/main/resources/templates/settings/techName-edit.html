@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>マスタ編集</title>
+    <link rel="stylesheet" th:href="@{/css/name-settings.css}">
+</head>
+<body>
+    <h1>マスタ編集</h1>
+
+    <!-- 編集フォーム -->
+    <form th:action="@{'/masters/edit-techmaster/' + ${tech.tech_id} + '/' + ${tech.category}}" method="post">
+        <div class="form-card">
+            <label class="category">名前:</label>
+            <input type="text" name="name" th:value="${tech.tech_name}" required />
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:16px;">
+            <button type="submit" class="edit-btn">更新</button>
+            <a class="back-btn" 
+               th:href="@{'/masters/settings?tab=' + ${#strings.defaultString(tech.category, '').toLowerCase()} + 'Settings'}">
+               一覧に戻る
+            </a>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>プロフィール更新</title>
+    <link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+<h1>プロフィール更新</h1>
+ 
+<form th:action="@{'/employees/profileupdate/' + ${employee.employee_id}}" method="post">
+	
+	
+	<div class="form-card">
+    <label>得意分野</label>
+    <input type="text" name="special" th:value="${employee.special}"><br>
+ 	</div>
+	
+	<div class="form-card">
+    <label>趣味</label>
+	<input type="text" name="hobby" th:value="${employee.hobby}"><br>
+ 	</div>
+	
+	<div class="form-card">
+    <label>自己PR</label>
+    <textarea name="pr" rows="7" cols="40" th:text="${employee.pr}"></textarea><br>
+	</div>
+	
+	<button type="submit">更新</button>
+	
+	<!-- 「更新」ボタン と 「一覧に戻る」ボタン -->
+	<div id="fixed-buttons">
+		<button type="submit" class="btn update-btn">更新</button>
+		<a class="btn back-btn" th:href="@{'/employees/skillsheet/' + ${employee_id}}">一覧に戻る</a>
+	</div>
+	
+	</form>
+	
+	<a class="back-link" th:href="@{'/employees/skillsheet/' + ${employee.employee_id}}">一覧に戻る</a>
+    
+</body>
+</html>

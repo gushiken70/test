@@ -1,0 +1,30 @@
+<link rel="stylesheet" th:href="@{/css/edit-settings.css}">
+
+	<div class="master-page">
+	  <div class="container">
+		<h1>言語マスタ更新</h1>
+	    <div class="form-card">
+	      <div style="display:flex; gap:12px; align-items:center;">
+	        <label class="category">言語マスタ：</label>
+	        <form th:action="@{'/masters/add-techmaster/Language'}" method="post">
+	          <input type="text" name="name" required />
+	          <button type="submit">追加</button>
+	        </form>
+	      </div>
+	      <div class="tool-group">
+	        <label th:each="language : ${languages}">
+	          <span th:text="${language.tech_name}"></span>
+	          <div class="action-buttons">
+	            <button type="button" class="edit-btn" 
+	                    th:onclick="'location.href=\'/masters/edit-techmaster/' + ${language.tech_id} + '\';'">編集</button>
+	            <button type="button" class="delete-btn" 
+	                    th:attr="data-id=${language.tech_id}" onclick="passCheck(this)">削除</button>
+	          </div>
+	        </label>
+	      </div>
+	    </div>
+	  </div>
+	</div>
+
+<script th:src="@{/js/deletePassCheck.js}"></script>
+

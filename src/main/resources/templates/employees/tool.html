@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>利用ツール更新</title>
+<link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+	<h1>テレワーク開発ツール経験</h1>
+ 
+	<form th:action="@{'/employees/toolupdate/' + ${employee_id}}" method="post">
+	    <input type="hidden" name="employee_id" th:value="${employee_id}" />
+ 
+	    <!-- コミュニケーションツール -->
+	    <div class="tool-group com">
+	        <label class="category">コミュニケーションツール</label>
+	        <div class="tool-options" >
+	            <label th:each="tool : ${comTools}">
+	                <input type="checkbox" name="toolIds"
+	                       th:value="${tool.tool_id}"
+	                       th:checked="${selectedTools.contains(tool.tool_id)}" />
+	                <span th:text="${tool.tool_name}"></span>
+	            </label>
+	        </div>
+	    </div>
+ 
+	    <!-- ファイル共有ツール -->
+	    <div class="tool-group file">
+	        <label class="category">ファイル共有ツール</label>
+	        <div class="tool-options" >
+	            <label th:each="tool : ${fileTools}">
+	                <input type="checkbox" name="toolIds"
+	                       th:value="${tool.tool_id}"
+	                       th:checked="${selectedTools.contains(tool.tool_id)}" />
+	                <span th:text="${tool.tool_name}"></span>
+	            </label>
+	        </div>
+	    </div>
+ 
+	    <!-- その他プロジェクト管理ツール -->
+	    <div class="tool-group prext">
+	        <label class="category">その他プロジェクト管理ツール</label>
+	        <div class="tool-options" >
+	            <label th:each="tool : ${prextTools}">
+	                <input type="checkbox" name="toolIds"
+	                       th:value="${tool.tool_id}"
+	                       th:checked="${selectedTools.contains(tool.tool_id)}" />
+	                <span th:text="${tool.tool_name}"></span>
+	            </label>
+	        </div>
+	    </div>
+ 
+	    <!-- 開発関連ツール -->
+	    <div class="tool-group connection">
+	        <label class="category">開発関連ツール</label>
+	        <div class="tool-options" >
+	            <label th:each="tool : ${connectionTools}">
+	                <input type="checkbox" name="toolIds"
+	                       th:value="${tool.tool_id}"
+	                       th:checked="${selectedTools.contains(tool.tool_id)}" />
+	                <span th:text="${tool.tool_name}"></span>
+	            </label>
+	        </div>
+	    </div>
+ 
+	    <!-- その他ツール -->
+	    <div class="tool-group ext">
+	        <label class="category">その他ツール</label>
+	        <div class="tool-options" >
+	            <label th:each="tool : ${extTools}">
+	                <input type="checkbox" name="toolIds"
+	                       th:value="${tool.tool_id}"
+	                       th:checked="${selectedTools.contains(tool.tool_id)}" />
+	                <span th:text="${tool.tool_name}"></span>
+	            </label>
+	        </div>
+	    </div>
+ 
+	    <button type="submit">更新</button>
+		
+		<!-- 「更新」ボタン と 「一覧に戻る」ボタン -->
+		<div id="fixed-buttons">
+			<button type="submit" class="btn update-btn">更新</button>
+			<a class="btn back-btn" th:href="@{'/employees/skillsheet/' + ${employee_id}}">一覧に戻る</a>
+		</div>
+		
+	</form>
+	<br>
+	<div class="back-link-container">
+	<a class="back-link" th:href="@{'/employees/skillsheet/' + ${employee_id}}">一覧に戻る</a>
+	</dev>
+</body>
+</html>
+ 

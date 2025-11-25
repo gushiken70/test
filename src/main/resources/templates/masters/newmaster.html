@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>新規管理者登録</title>
+<link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+	<h1>新規管理者登録フォーム</h1>
+
+
+	 
+	<form th:action="@{master}" th:object="${master}" method="post">
+		
+		<div class="form-card">
+		<label>※管理者名</label>
+				    <input type="text" th:field="*{master_name}" required />
+		</div>
+		
+		<div class="form-card">
+		<label>※管理者用ID</label>
+		    <input type="text" th:field="*{master_id}" required />
+			<!-- エラーメッセージ -->
+			<div th:if="${errorMessage}" style="color:red;">
+			    <span th:text="${errorMessage}"></span><br>
+			</div>
+			<span th:if="${#fields.hasErrors('master_id')}"style="color:red;" th:errors="*{master_id}"></span>
+		</div>
+		
+		<div class="form-card">
+	    <label>※パスワード</label>
+	    <input type="password" th:field="*{master_password}" required /><br>
+		<!-- エラーメッセージ -->
+		<span th:if="${#fields.hasErrors('master_password')}" style="color:red;"th:errors="*{master_password}"></span><br>
+		<label>※確認用パスワード</label>
+		    <input type="password" name="confirm_password" required />
+			<!-- エラー表示 -->
+			<div th:if="${passwordMismatch}" style="color:red;">
+			    <span>※パスワードと確認用パスワードが一致しません</span>
+			</div>
+
+	 	</div>
+		<button type="submit">登録</button>
+	</form>
+		 
+		<a class="back-link" href="/masters/all-list">一覧に戻る</a>
+
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>プロジェクト</title>
+    <link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+	<h1>プロジェクト更新フォーム</h1>
+	
+	<form th:action="@{'/employees/project-update/' + ${employee_id} + '/' + ${project.project_number}}" method="post">
+	
+		
+		<!-------------- プロジェクトナンバー -------------->
+		
+		<div class="form-card">
+		<label>プロジェクトナンバー</label>
+			<input type="number" name="project_number" th:value="${project.project_number}" required><br>
+				<!-- エラーメッセージ -->
+				<div th:if="${errorMessage}" style="color:red;">
+					<span th:text="${errorMessage}"></span><br>
+				</div>
+		</div>
+		
+		
+		<!-------------- プロジェクト期間 -------------->
+				
+		<div class="form-card">
+		<!-- プロジェクト開始日 -->
+		<label>プロジェクト期間</label>
+		<label>開始日</label>
+			<input type="date" name="project_starttime" th:value="${#dates.format(project.project_starttime, 'yyyy-MM-dd')}" id="startDate" required><br>
+				<!-- プロジェクト終了日（Null可） -->
+		<label>終了日</label>
+			<input type="date" name="project_finishtime" th:value="${#dates.format(project.project_finishtime, 'yyyy-MM-dd')}" th:attr="min=${#dates.format(project.project_starttime, 'yyyy-MM-dd')}" id="endDate"><br>
+			
+			
+			<!-- 月数表示 -->
+			<label>期間（月数）</label>
+			<span id="duration">-</span>
+		</div>
+		
+		<!-------------- プロジェクト概要 -------------->
+		<div class="form-card">
+		<label>プロジェクト概要</label>
+		<!-- プロジェクト名前 -->
+		<label>プロジェクト</label>
+			<input type="text" name="project_name" th:value="${project.project_name}" required><br>	
+		<!-- プロジェクト業務内容 -->
+	    <label>業務内容</label>
+			<textarea name="project_work" rows="10" cols="30" th:text="${project.project_work}"></textarea><br>
+		</div>
+
+		
+		<!-------------- プロジェクト役割/規模 -------------->
+		<div class="form-card">	
+		<label>プロジェクト役割/規模</label>	
+		<label>役割</label>
+			<input type="text" name="project_erole" th:value="${project.project_erole}"><br>	
+		<!-- プロジェクト規模(人数) -->
+		<label>規模(人数)</label>
+			<input type="number" name="project_member" th:value="${project.project_member}"><br>
+		</div>
+		
+		
+		<!-------------- 作業工程 -------------->
+		<div class="form-card">	
+		<label>プロジェクト作業工程</label>	
+		
+		<!-- 業務分析／要件定義 -->
+		<label>業務分析／要件定義</label>
+			<input type="radio" name="requirement_analysis" value="　" th:checked="${project.requirement_analysis == '　'}"> なし
+			<input type="radio" name="requirement_analysis" value="○" th:checked="${project.requirement_analysis == '○'}"> 担当者
+			<input type="radio" name="requirement_analysis" value="●" th:checked="${project.requirement_analysis == '●'}"> リーダ
+		<!-- 基本設計 -->
+			<label>基本設計</label>
+			<input type="radio" name="basic_design" value="　" th:checked="${project.basic_design == '　'}"> なし
+			<input type="radio" name="basic_design" value="○" th:checked="${project.basic_design == '○'}"> 担当者
+			<input type="radio" name="basic_design" value="●" th:checked="${project.basic_design == '●'}"> リーダ
+		<!-- 詳細設計 -->
+			<label>詳細設計</label>
+			<input type="radio" name="detailed_design" value="　" th:checked="${project.detailed_design == '　'}"> なし
+			<input type="radio" name="detailed_design" value="○" th:checked="${project.detailed_design == '○'}"> 担当者
+			<input type="radio" name="detailed_design" value="●" th:checked="${project.detailed_design == '●'}"> リーダ
+		<!-- プログラミング／テスト -->
+			<label>プログラミング／テスト</label>
+			<input type="radio" name="programming_test" value="　" th:checked="${project.programming_test == '　'}"> なし
+			<input type="radio" name="programming_test" value="○" th:checked="${project.programming_test == '○'}"> 担当者
+			<input type="radio" name="programming_test" value="●" th:checked="${project.programming_test == '●'}"> リーダ
+		<!-- システムテスト -->
+			<label>システムテスト</label>
+			<input type="radio" name="system_test" value="　" th:checked="${project.system_test == '　'}"> なし
+			<input type="radio" name="system_test" value="○" th:checked="${project.system_test == '○'}"> 担当者
+			<input type="radio" name="system_test" value="●" th:checked="${project.system_test == '●'}"> リーダ
+		<!-- 運用／サポート -->
+			<label>運用／サポート</label>
+			<input type="radio" name="operation_support" value="　" th:checked="${project.operation_support == '　'}"> なし
+			<input type="radio" name="operation_support" value="○" th:checked="${project.operation_support == '○'}"> 担当者
+			<input type="radio" name="operation_support" value="●" th:checked="${project.operation_support == '●'}"> リーダ
+		<!-- インフラ構築 -->
+			<label>インフラ構築</label>
+			<input type="radio" name="infra_setup" value="　" th:checked="${project.infra_setup == '　'}"> なし
+			<input type="radio" name="infra_setup" value="○" th:checked="${project.infra_setup == '○'}"> 担当者
+			<input type="radio" name="infra_setup" value="●" th:checked="${project.infra_setup == '●'}"> リーダ
+		<!-- マネジメント -->
+			<label>マネジメント</label>
+			<input type="radio" name="management" value="　" th:checked="${project.management == '　'}"> なし
+			<input type="radio" name="management" value="○" th:checked="${project.management == '○'}"> 担当者
+			<input type="radio" name="management" value="●" th:checked="${project.management == '●'}"> リーダ
+		<!-- その他 -->
+			<label>その他</label>
+			<input type="radio" name="others" value="　" th:checked="${project.others == '　'}"> なし
+			<input type="radio" name="others" value="○" th:checked="${project.others == '○'}"> 担当者
+			<input type="radio" name="others" value="●" th:checked="${project.others == '●'}"> リーダ
+		</div>
+		
+		
+		<!-------------- プロジェクト開発環境 -------------->	
+			
+		<div class="form-card">	
+			<label>言語/DB/OS</label>
+			
+			<!-- プログラミング言語 -->
+			<div class="form-card">
+			<label> プログラミング言語 </label>
+				<div class="tech-group Language tool-options">
+				<label th:each="language : ${languages}">
+					<input type="checkbox" name="techIds"
+			     		th:value="${language.tech_id}"
+			            th:id="'tech-' + ${language.tech_id}"/>
+						<span th:text="${language.tech_name}"></span>
+				<!-- 月数入力 -->
+				<select name="years" class="year-select" style="display: none;"
+			     	th:id="'months-' + ${language.tech_id}">
+				</select>
+				</label>
+				</div>
+			</div>
+			
+			    <!-- DB -->
+			<div class="form-card">
+			<label> DB </label>
+				<div class="tech-group DB tool-options">
+				<label th:each="db : ${databases}">
+					<input type="checkbox" name="techIds"
+			        	th:value="${db.tech_id}"
+			        	th:id="'tech-' + ${db.tech_id}"/>
+					<span th:text="${db.tech_name}"></span>
+				<!-- 月数入力 -->	
+				<select name="years" class="year-select" style="display: none;"
+			         th:id="'months-' + ${db.tech_id}">
+				</select>
+				</label>
+				</div>
+			</div>
+			
+			    <!-- OS -->
+			<div class="form-card">
+			<label> OS </label>
+				<div class="tech-group OS tool-options">
+				<label th:each="os : ${operatingSystems}">
+					<input type="checkbox" name="techIds"
+			        	th:value="${os.tech_id}"
+			        	th:id="'tech-' + ${os.tech_id}"/>	
+					<span th:text="${os.tech_name}"></span>
+					
+					<select name="years" class="year-select" style="display: none;"
+			        	th:id="'months-' + ${os.tech_id}">
+					</select>
+				</label>
+				</div>
+			</div>
+			
+		</div>
+
+		
+		<!-------------- プロジェクト利用ツール -------------->
+		
+		<!-- コミュニケーションツール -->
+		<div class="form-card">	
+		<label>プロジェクト利用ツール</label>
+		<div class="tool-group com form-card">
+		<label class="category">コミュニケーションツール</label>
+			<div class="tool-options" >
+				<label th:each="tool : ${comTools}">
+			    	<input type="checkbox" name="toolIds"
+			        	th:value="${tool.tool_id}"
+			        	th:checked="${selectedTools.contains(tool.tool_id)}" />
+			        	<span th:text="${tool.tool_name}"></span>
+			    </label>
+			</div>
+		</div>
+
+		<!-- ファイル共有ツール -->
+		<div class="tool-group file form-card">
+		<label class="category">ファイル共有ツール</label>
+			<div class="tool-options" >
+				<label th:each="tool : ${fileTools}">
+			    	<input type="checkbox" name="toolIds"
+			        	th:value="${tool.tool_id}"
+			        	th:checked="${selectedTools.contains(tool.tool_id)}" />
+			            <span th:text="${tool.tool_name}"></span>
+			        </label>
+			</div>
+		</div>
+
+		<!-- その他プロジェクト管理ツール -->
+		<div class="tool-group prext form-card">
+		<label class="category">その他プロジェクト管理ツール</label>
+			 <div class="tool-options" >
+			      <label th:each="tool : ${prextTools}">
+			      	<input type="checkbox" name="toolIds"
+			        	th:value="${tool.tool_id}"
+			            th:checked="${selectedTools.contains(tool.tool_id)}" />
+			            <span th:text="${tool.tool_name}"></span>
+			      </label>
+			 </div>
+		</div>
+
+		<!-- 開発関連ツール -->
+		<div class="tool-group connection form-card">
+		<label class="category">開発関連ツール</label>
+			 <div class="tool-options" >
+			      <label th:each="tool : ${connectionTools}">
+			      	<input type="checkbox" name="toolIds"
+			      	th:value="${tool.tool_id}"
+			      	th:checked="${selectedTools.contains(tool.tool_id)}" />
+			      	<span th:text="${tool.tool_name}"></span>
+			      </label>
+			 </div>
+		</div>
+
+		<!-- その他ツール -->
+		<div class="tool-group ext form-card">
+		<label class="category">その他ツール</label>
+			<div class="tool-options" >
+			     <label th:each="tool : ${extTools}">
+			     	<input type="checkbox" name="toolIds"
+			     	th:value="${tool.tool_id}"
+			     	th:checked="${selectedTools.contains(tool.tool_id)}" />
+			     	<span th:text="${tool.tool_name}"></span>
+			     </label>
+			 </div>
+		</div>
+		</div>
+		
+		
+		<!-------------- プロジェクト特記事項（個人実績等） -------------->
+		<div class="form-card">	
+		<label>特記事項(実績など)</label>
+			<textarea name="project_achievement" rows="10" cols="30" th:text="${project.project_achievement}"></textarea><br>
+		</div>
+		
+				
+					
+		<!-------------- 終了日の選択日を開始日以降のみに -------------->
+		
+		<script th:inline="javascript">
+		/*<![CDATA[*/
+		document.addEventListener("DOMContentLoaded", () => {
+
+		  // === 要素の取得 ===
+		  const startInput = document.getElementById("startDate");
+		  const endInput = document.getElementById("endDate");
+		  const durationDisplay = document.getElementById("duration");
+		  const techCheckboxes = document.querySelectorAll('input[type=checkbox][name=techIds]');
+		  const selectedTechList = /*[[${selectedTechList}]]*/ [];
+
+		  // === 日付の差（月数）を計算 ===
+		  function calculateMonthDiff(start, end) {
+		    let months = (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth());
+		    if (end.getDate() < start.getDate()) months--;
+		    return Math.max(0, months);
+		  }
+
+		  // === 最大月数の取得（startとendの差） ===
+		  function getCurrentMaxMonths() {
+		    if (startInput.value && endInput.value) {
+		      const start = new Date(startInput.value);
+		      const end = new Date(endInput.value);
+		      return Math.max(1, calculateMonthDiff(start, end));
+		    }
+			// endDateがnullの場合はmaxMonthsとして0を返す
+		    return 0;
+		  }
+
+		  
+		  // === 月数セレクトボックスを更新 ===
+		  function populateMonthOptions(select, maxMonths, value) {
+			// maxMonthsが0（=終了日が未入力）の場合、
+			// オプションを0～60ヶ月、初期値を"1ヶ月"とする
+			if (maxMonths == 0) {
+				maxMonths = 60;
+				value = 1;
+			}
+			// オプションをリセット
+			select.options.length = 0;
+			// オプションを生成（0～maxMonths）
+			for (let i = 0; i <= maxMonths; i++) {
+		      select.add(new Option(`${i}ヶ月`, i));
+		    }
+			// 初期値を指定
+		    select.value = value;
+		  }
+		  
+		  
+		  // === 期間の表示を更新 ===
+		  function updateDurationDisplay() {
+		    if (!startInput.value) {
+		      durationDisplay.textContent = "-";
+		      return;
+		    }
+
+		    const start = new Date(startInput.value);
+		    const end = endInput.value ? new Date(endInput.value) : start;
+
+		    if (end < start) {
+		      durationDisplay.textContent = "エラー: 終了日が開始日より前です";
+		    } else {
+		      durationDisplay.textContent = `${calculateMonthDiff(start, end)} ヶ月`;
+		    }
+		  }
+
+		  // === 技術チェックボックスが変更されたときの処理 ===
+		  function handleTechCheckboxChange(checkbox) {
+			const maxMonths = getCurrentMaxMonths();
+		    const select = document.getElementById(`months-${checkbox.value}`);
+		    if (!select) return;
+
+		    if (checkbox.checked) {
+		      select.style.display = 'inline-block';
+			  populateMonthOptions(select, maxMonths, maxMonths);
+		    } else {
+		      select.style.display = 'none';
+		      select.value = '';
+		    }
+		  }
+
+		  // === 初期化：選択済み技術を反映 ===
+		  function initializeSelectedTechs() {
+		    const maxMonths = getCurrentMaxMonths();
+		    selectedTechList.forEach(pt => {
+		      const checkbox = document.getElementById(`tech-${pt.tech_id}`);
+		      const select = document.getElementById(`months-${pt.tech_id}`);
+
+		      if (checkbox && select) {
+		        checkbox.checked = true;
+		        select.style.display = 'inline-block';
+				populateMonthOptions(select, maxMonths, maxMonths);
+		        select.value = String(pt.months_used);
+		      }
+		    });
+		  }
+
+		  // === 入力イベント設定 ===
+		  function setupEventListeners() {
+		    // 開始日変更時の処理
+		    startInput.addEventListener("change", () => {
+		      endInput.min = startInput.value;
+		      if (endInput.value && endInput.value < startInput.value) {
+		        endInput.value = startInput.value;
+		      }
+		      updateDurationDisplay();
+		    });
+
+		    // 終了日変更時の処理
+		    endInput.addEventListener("input", updateDurationDisplay);
+
+		    // 技術チェックボックスのイベント設定
+		    techCheckboxes.forEach(checkbox => {
+		      const select = document.getElementById(`months-${checkbox.value}`);
+		      if (!select) return;
+
+		      checkbox.addEventListener("change", () => {
+		        handleTechCheckboxChange(checkbox);
+		      });
+		    });
+
+		    // 終了日変更で技術の月数オプション更新
+		    endInput.addEventListener("change", () => {
+		      const maxMonths = getCurrentMaxMonths();
+		      techCheckboxes.forEach(checkbox => {
+		        if (checkbox.checked) {
+		          const select = document.getElementById(`months-${checkbox.value}`);
+					populateMonthOptions(select, maxMonths, maxMonths);
+		        }
+		      });
+		    });
+		  }
+
+		  // === 初期化実行 ===
+		  if (startInput && endInput) {
+		    endInput.min = startInput.value;
+		    updateDurationDisplay();
+		    initializeSelectedTechs();
+		    setupEventListeners();
+		  }
+
+		});
+		/*]]>*/
+		</script>
+				
+		<button type="submit" class="btn update-btn">更新</button>
+		
+		<!-- 「更新」ボタン と 「一覧に戻る」ボタン -->
+		<div id="fixed-buttons">
+		    <button type="submit" class="btn update-btn">更新</button>
+		    <a class="btn back-btn" th:href="@{'/employees/skillsheet/' + ${employee_id}}">一覧に戻る</a>
+		</div>
+		
+	</form>
+ 
+	<!-------------- スキルシート表示画面に戻る -------------->
+	
+</body>
+</html>

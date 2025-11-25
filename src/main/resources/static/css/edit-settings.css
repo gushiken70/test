@@ -1,0 +1,145 @@
+/* ===== master-page専用 ===== */
+.master-page {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #fafafa;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.master-page .container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column; /* カードを縦並びに */
+    gap: 24px; /* 各カードの間に余白 */
+}
+
+/* ===== 見出し ===== */
+.master-page h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.8rem;
+}
+
+/* ===== カテゴリラベル ===== */
+.master-page .category {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+/* ===== フォームカード ===== */
+.master-page .form-card {
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 16px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== 入力フォーム ===== */
+.master-page .form-card form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.master-page .form-card input[type="text"] {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.master-page .form-card button {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.master-page .form-card button:hover {
+    background-color: #0056b3;
+}
+
+/* ===== tool-group レスポンシブ二列以上 ===== */
+.master-page .tool-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 自動列調整 */
+    gap: 12px 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 16px;
+    background-color: #fff;
+}
+
+.master-page .tool-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    min-height: 40px;
+}
+
+.master-page .tool-group label:last-child {
+    border-bottom: none;
+}
+
+.master-page .tool-group span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    display: inline-block;
+    width: 50%;
+    margin-right: 12px;
+}
+
+/* 編集・削除ボタン揃え */
+.master-page .tool-group .action-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    width: 50%;
+}
+
+.master-page .tool-group .action-buttons a,
+.master-page .tool-group .action-buttons button {
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+/* 編集ボタン */
+.master-page .tool-group .action-buttons .edit-btn {
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+}
+
+.master-page .tool-group .action-buttons .edit-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 削除ボタン */
+.master-page .tool-group .action-buttons .delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.master-page .tool-group .action-buttons .delete-btn:hover {
+    background-color: #b52a2a;
+}

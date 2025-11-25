@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>基本情報更新</title>
+    <link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+	<h1>基本情報更新</h1>
+
+	<form th:action="@{'/employees/basicUpdate/' + ${employee.employee_id}}" method="post">
+
+	    <!-- 職種＆役割; -->
+	    <div class="form-card">
+	        <label>職種＆役割</label>
+	        <label>※選択中 </label>
+			<p th:text="${employee.projectType} + ${employee.erole}"></p>
+	        <label>※更新</label>
+			<label>役割</label>
+	        <input type="radio" name="projectType" value="なし" onclick="showRoles('なし')"> なし <br>
+	        <input type="radio" name="projectType" value="プロジェクト管理" onclick="showRoles('プロジェクト管理')"> プロジェクト管理 <br>
+	        <input type="radio" name="projectType" value="設計" onclick="showRoles('設計')"> 設計 <br>
+	        <input type="radio" name="projectType" value="実装" onclick="showRoles('実装')"> 実装 <br>
+	        <input type="radio" name="projectType" value="テクニカルサポートデスク" onclick="showRoles('テクニカルサポートデスク')"> テクニカルサポートデスク <br>
+
+	        <div id="eroleBox" style="display:none; margin-top:10px;">
+	            <label>役割</label>
+	            <select id="eroleSelect" name="erole" onchange="showRoleDesc()"></select>
+	            <p id="eroleDesc"></p>
+	        </div>
+	    </div>
+
+	    <!-- スキル -->
+	    <div class="form-card">
+	        <label>資格</label>※例 : 2017/02 情報セキュリティスペシャリスト
+	        <textarea name="skill" rows="4" cols="40" th:text="${employee.skill}"></textarea>
+	    </div>
+
+	    <!-- 開発経験年数 -->
+	    <div class="form-card">
+	        <label>開発経験年数</label>
+	        <select name="years">
+	            <option value="">選択してください</option>
+	        </select>
+	    </div>
+
+	    <button type="submit">更新</button>
+		
+		
+	</form>
+
+	<a class="back-link" th:href="@{'/employees/skillsheet/' + ${employee.employee_id}}">一覧に戻る</a>
+
+<script th:inline="javascript">
+  const existingProjectType = /*[[${employee.projectType}]]*/ '';
+  const existingRole = /*[[${employee.erole}]]*/ '';
+  const existingYears = /*[[${employee.years}]]*/ 0;
+
+  document.addEventListener('DOMContentLoaded', function() {
+      if (existingProjectType) {
+          const radio = document.querySelector(`input[name="projectType"][value="${existingProjectType}"]`);
+          if (radio) radio.checked = true;
+
+          showRoles(existingProjectType);
+
+          if (existingRole) {
+              const eroleSelect = document.getElementById('eroleSelect');
+              eroleSelect.value = existingRole;
+              showRoleDesc();
+          }
+      }
+
+      if (existingYears !== '' && existingYears !== null) {
+          const yearsSelect = document.querySelector('select[name="years"]');
+          if (yearsSelect) yearsSelect.value = existingYears;
+      }
+  });
+</script>
+ 
+<script src="/js/project-role.js"></script>
+</body>
+</html>

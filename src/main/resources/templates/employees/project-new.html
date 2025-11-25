@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>プロジェクト</title>
+    <link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+<h1>プロジェクト登録フォーム</h1>
+ 
+<form th:action="@{'/employees/project-new/' + ${employee_id}}" method="post">
+	
+	<!-- プロジェクトNo -->
+	<div class="form-card">
+		<label>※プロジェクトナンバー</label>
+		<input type="number" name="project_number" required><br>
+		<!-- エラーメッセージ -->
+								<div th:if="${errorMessage}" style="color:red;">
+									    <span th:text="${errorMessage}"></span><br>
+								</div>
+	</div>
+		
+	<!-- プロジェクト開始日 -->
+	<div class="form-card">
+		<label>※プロジェクト期間</label>
+		<label>※開始日</label>
+			<input type="date" name="project_starttime" id="startDate" required><br>
+	<!-- プロジェクト終了日（Null可） -->	
+		<label>終了日</label>
+			<input type="date" name="project_finishtime" id="endDate"><br>
+	</div>	
+	
+	<!-- プロジェクトネーム -->
+	<div class="form-card">
+		<label>※プロジェクト概要</label>
+		<label>※プロジェクト名</label>
+			<input type="text" name="project_name" required><br>
+	<!-- プロジェクト業務内容 -->
+	    <label>業務内容</label>
+			<textarea name="project_work" rows="10" cols="30"></textarea><br>
+	</div>
+
+	<!-- プロジェクト役割 -->
+	<div class="form-card">
+		<label>プロジェクト役割/規模</label>	
+		<label>役割</label>
+		<input type="text" name="project_erole"><br>
+	<!-- プロジェクト規模(人数) -->
+		<label>規模(人数)</label>
+		<input type="number" name="project_member"><br>
+	</div>
+	
+    <button type="submit">登録</button>
+	
+	<!-- 「更新」ボタン と 「一覧に戻る」ボタン -->
+	<div id="fixed-buttons">
+		<button type="submit" class="btn update-btn">登録</button>
+		<a class="btn back-btn" th:href="@{'/employees/skillsheet/' + ${employee_id}}">一覧に戻る</a>
+	</div>
+	
+	<!--終了日の選択を開始日以降のみに-->
+	<script>
+	document.addEventListener("DOMContentLoaded", function() {
+	    const startInput = document.getElementById("startDate");
+	    const endInput = document.getElementById("endDate");
+
+	    if (startInput && endInput) {
+	        endInput.min = startInput.value;
+
+	        startInput.addEventListener("change", function() {
+	            endInput.min = startInput.value;
+	            if (endInput.value && endInput.value < startInput.value) {
+	                endInput.value = startInput.value;
+	            }
+	        });
+	    }
+	});
+	</script>
+</form>
+ 
+<a class="back-link" th:href="@{'/employees/skillsheet/' + ${employee_id}}">一覧に戻る</a>
+ 
+</body>
+</html>

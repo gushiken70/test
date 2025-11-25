@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" th:href="@{/css/settings.css}" />
+  <title>設定画面</title>
+</head>
+<body class="settings-body">
+  <div class="container">
+    <nav class="sidebar">
+      <ul>
+        <li><a class="back-link" href="/masters/all-list">戻る</a></li>
+        <li data-file="toolSettings.html" data-tab="toolSettings">ツール</li>
+        <li data-file="languageSettings.html" data-tab="languageSettings">言語</li>
+        <li data-file="osSettings.html" data-tab="osSettings">OS</li>
+        <li data-file="dbSettings.html" data-tab="dbSettings">DB</li>
+        <li data-file="displaySettings.html" data-tab="displaySettings">表示設定</li>
+        <li data-file="trashSettings.html" data-tab="trashSettings">ゴミ箱</li>
+      </ul>
+    </nav>
+    <main class="content" id="tab-content">
+      <h1>設定</h1>
+      <p>ここにメインの設定内容が表示されます。</p>
+    </main>
+  </div>
+
+  <script>
+    const menuItems = document.querySelectorAll('.sidebar li[data-tab]');
+    const contentArea = document.querySelector('.content');
+
+    // URLの?tab=パラメータからタブ名を取得
+    const params = new URLSearchParams(window.location.search);
+    let activeTab = params.get('tab');
+
+    // タブ名からli要素を取得
+    function getMenuItemByTab(tab) {
+      return Array.from(menuItems).find(item => item.dataset.tab === tab);
+    }
+
+    // タブ切り替え処理
+    function activateTab(tab) {
+      const targetItem = getMenuItemByTab(tab);
+      if (!targetItem) return;
+
+      // activeクラス切り替え
+      menuItems.forEach(item => item.classList.remove('active'));
+      targetItem.classList.add('active');
+
+      // コンテンツ読み込み
+      loadContent(targetItem.dataset.file);
+
+      // URLのパラメータを書き換え（履歴を残さない）
+      const url = new URL(window.location);
+      url.searchParams.set('tab', tab);
+      history.replaceState(null, '', url);
+    }
+
+    // コンテンツ読み込み関数（既存コードをそのまま利用）
+    function loadContent(file) {
+      fetch(`/masters/settings/${file}`)
+        .then(response => {
+          if (!response.ok) throw new Error('読み込み失敗: ' + file);
+          return response.text();
+        })
+        .then(html => {
+          contentArea.innerHTML = html;
+
+          // scriptタグの再実行
+          const scripts = contentArea.querySelectorAll('script');
+          scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            if (oldScript.src) {
+              newScript.src = oldScript.src;
+            } else {
+              newScript.textContent = oldScript.textContent;
+            }
+            Array.from(oldScript.attributes).forEach(attr =>
+              newScript.setAttribute(attr.name, attr.value)
+            );
+            oldScript.replaceWith(newScript);
+          });
+        })
+        .catch(error => {
+          contentArea.innerHTML = `<h2>エラー</h2><p>${error.message}</p>`;
+          console.error(error);
+        });
+    }
+
+    // ページ読み込み時の初期化
+    window.addEventListener('DOMContentLoaded', () => {
+      if (activeTab && getMenuItemByTab(activeTab)) {
+        activateTab(activeTab);
+      } else {
+        // URLパラメータに無ければ最初のメニューをアクティブに
+        activateTab(menuItems[0].dataset.tab);
+      }
+    });
+
+    // クリックイベント登録
+    menuItems.forEach(item => {
+      item.addEventListener('click', () => {
+        activateTab(item.dataset.tab);
+      });
+    });
+  </script>
+</body>
+</html>

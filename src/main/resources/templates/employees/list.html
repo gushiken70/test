@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>スキルシート</title>
+    <link rel="stylesheet" th:href="@{/css/list.css}">
+</head>
+<body>
+	<!-------------- 管理者ログインチェック -------------->
+	<div th:if="${session.loginMaster != null}">
+		<p><span th:text="${session.loginMaster.master_name}"></span> さん,ログイン中</p>
+		<div class="top-right-buttons">
+			<a class="new-link" href="/masters/all-list">一覧に戻る</a>
+			<a class="btn btn-red" href="/masters/logout" onclick="return confirm('ログアウトしますか？');">ログアウト</a>
+		</div>
+		<!--<a  th:href="@{'/masters/excel/skillsheet/' + ${employee.employee_id}}" class="btn btn-green" id="saveExcelButton"> Excel出力</a>-->
+		<a th:href="@{'/masters/excel/skillsheet/' + ${employee.employee_id}}"><button>Excelを保存</button></a>
+		<a th:href="@{'/masters/employee-edit/' + ${employee.employee_id}}"><button>アカウント編集</button></a>
+	</div>
+	<!-------------- 社員ログインチェック -------------->		
+	<div th:if="${session.loginMaster != null or (session.login != null and session.login.employee_password == employee.employee_password)}">
+		<h1>
+		  <span th:text="'スキルシート'"></span><br>
+		  <span th:text="'ID:' + ${employee.employee_id} + ' 氏名:' + ${employee.name}"></span>
+		</h1>
+		<span th:text="|生年月日：${#dates.format(employee.Birthday, 'yyyy-MM-dd')} ／入社日：${#dates.format(employee.employee_join, 'yyyy-MM-dd')}|"></span>		
+		<p><a class="btn btn-red" href="/masters/logout" onclick="return confirm('ログアウトしますか？');">ログアウト</a>					
+					<a th:href="@{'/masters/print/skillsheet/' + ${employee.employee_id}}" class="btn btn-green"> 印刷用画面</a>
+					<a th:href="@{'/employees/password-edit/' + ${employee.employee_id}}" class="btn btn-green"> パスワード変更</a>
+					</p>			   
+
+		<!-------------- 社員情報 -------------->
+		<section class="card employee-basic">
+	    <label><strong>《基本情報》</strong></label>
+		<a th:href="@{'/employees/edit/' + ${employee.employee_id}}" class="edit-link">編集</a><br> 
+	    	<table>
+	        <tr>
+	            <th class="nobr">役職＆役割</th>
+	            <th class="nobr">資格</th>
+	            <th class="nobr">開発経験年数</th>	            
+	        </tr>
+	        <tr>
+	            <td th:utext="|${Basics.projectType} : <br> ${Basics.erole}|"></td>
+	            <td class="nobr" style="white-space: pre-line;" th:text="${Basics.skill}"></td>
+	            <td th:text="${Basics.years}"></td>
+	            
+	        </tr>
+	    	</table>
+		</section>
+		
+
+		<!-------------- プロフィール -------------->
+		<section class="card employee-profile">
+	    <label><strong>《プロフィール》</strong></label>
+		<a th:href="@{'/employees/profile/' + ${employee.employee_id}}" class="edit-link">編集</a>
+	    	<table>
+	        <tr>      
+	            <th class="nobr">得意分野</th>
+	            <th class="nobr">趣味</th>
+	            <th class="nobr">自己PR</th>
+	        </tr>
+	        <tr>
+	            <td class="profile" th:text="${profile.special}"></td>
+	            <td class="profile" th:text="${profile.hobby}"></td>
+	            <td class="profile" style="white-space: pre-line;" th:text="${profile.pr}"></td>  
+	        </tr>
+	    	</table>
+		</section>
+		
+
+		<!-------------- 利用ツール -------------->
+		<section class="card employee-tools">
+	    <label><strong>《利用ツール》</strong></label>
+		<a th:href="@{'/employees/tool/' + ${employee.employee_id}}" class="edit-link">編集</a>
+	    	<table>
+	        <thead>
+	            <tr>     
+	                <th class="nobr">コミュニケーション</th>
+	                <th class="nobr">ファイル共有</th>
+	                <th class="nobr">プロジェクト管理</th>
+	                <th class="nobr">開発関連</th>
+	                <th class="nobr">その他</th>
+	            </tr>
+	        </thead>
+	        <tbody>
+	            <tr>
+	                <td><span class="nobr" th:each="com : ${comTools}" th:utext="${com.tool_name} + '<br>'"></span></td>
+	                <td><span class="nobr" th:each="file : ${fileTools}" th:utext="${file.tool_name} + '<br>'"></span></td>
+	                <td><span class="nobr" th:each="prext : ${prextTools}" th:utext="${prext.tool_name} + '<br>'"></span></td>
+	                <td><span class="nobr" th:each="connection : ${connectionTools}" th:utext="${connection.tool_name} + '<br>'"></span></td>
+	                <td><span class="nobr" th:each="ext : ${extTools}" th:utext="${ext.tool_name} + '<br>'"></span></td>	                
+	            </tr>
+	        </tbody>
+	    	</table>
+		</section>
+		
+		<!------------ 開発環境 & 経験年数 ------------>
+		<section class="card2 employee-languages">
+		    <label><strong>《開発環境 / 経験年数》</strong></label>
+			<table>
+			    <thead>
+			        <tr>
+						<th>言語 : 経験年数</th>
+			        </tr>
+			    </thead>
+			    <tbody>
+					<tr th:each="language : ${languages}">
+						<td>
+							<span th:text="${language != null ? language.tech_name + ': ' + (language.months_used / 12) + '年' + (language.months_used % 12) + 'ヶ月' : ''}"></span>
+						</td>
+					</tr>
+				    </tbody>
+			</table>
+		</section>
+	
+		<!-------------- プロジェクト一覧 -------------->
+		<a th:href="@{'/employees/project-new/' + ${employee.employee_id}}" class="btn btn-green"> プロジェクト追加</a>
+		<span>※未入力項目は'編集'から入力</span>
+	
+		<section class="card project-table employee-projects">
+		<div th:if="${projectList != null}">
+		<label><strong>《プロジェクト一覧》</strong></label>
+		    <table>
+		    <thead>
+		         <tr> 
+					 <th class="nobr">操作</th>     
+		             <th class="nobr">Ｎｏ.</th>
+		             <th>期間</th>
+		             <th>業務</th>
+		             <th class="nobr">役割/規模</th>
+		             <th class="nobr">作業工程</th>
+		             <th class="nobr">言語/DB/OS</th>
+					 <th>ツール</th>
+					 <th class="nobr">特記事項</th>
+		         </tr>
+		     </thead>
+			 
+		     <tbody>					
+		         <tr th:each="project : ${projectList}">
+					
+					<!-- 操作項目 -->
+					<td>
+			<!-- 編集 --><a th:href="@{'/employees/project-update/' + ${employee.employee_id} + '/' + ${project.project_number}}" class="edit-link">編集</a><br>
+			<!-- 削除 --><a th:href="@{'/employees/project-delete/' + ${employee.employee_id} + '/' + ${project.project_number}}" class="delete-link"onclick="return confirm('削除しますか？');">削除</a>
+					</td>
+					
+					 <!-- プロジェクトナンバー -->
+		             <td><p class="nobr" th:text="${project.project_number}"></p></td>
+					 <!-- 期間 -->
+					 <td>
+						 <span class="nobr">《開始日》</span>
+						 <span class="nobr" th:text="${#dates.format(project.project_starttime, 'yyyy-MM-dd')}"></span><br>
+						 <span class="nobr">《終了日》</span>
+						 <span class="nobr" th:text="${#dates.format(project.project_finishtime, 'yyyy-MM-dd')}"></span>
+					 </td>
+					 <!-- プロジェクト概要 -->
+					 <td>
+						 <span class="nobr">《業務名》</span>
+						 <span th:text="${project.project_name}"></span><br>
+						 <span class="nobr">《内容》</span>
+						 <span class="project-work" th:text="${project.project_work}"></span>
+					 </td>
+					 <!-- プロジェクト担当 -->
+					 <td>
+						 <span class="nobr">《役割》</span>					
+						 <div class="nobr" style="text-align: center;" th:text=" ${project.project_erole}"></div>
+						 <span class="nobr">《規模》</span>
+						 <div class="nobr" style="text-align: center;"th:text="${project.project_member} + '名'"></div>
+					 </td>
+					 <!-- 作業工程 -->
+					 <td>	
+						<span class="nobr" th:text="|${project.requirement_analysis}《業務分析／要件定義》|"></span>
+						<span class="nobr" th:text="|${project.basic_design}《基本設計》|"></span>
+						<span class="nobr" th:text="|${project.detailed_design}《詳細設計》|"></span>
+						<span class="nobr" th:text="|${project.programming_test}《プログラミング／テスト》|"></span>
+						<span class="nobr" th:text="|${project.system_test}《システムテスト》|"></span>
+						<span class="nobr" th:text="|${project.operation_support}《運用／サポート》|"></span>
+						<span class="nobr" th:text="|${project.infra_setup}《インフラ構築》|"></span>
+						<span class="nobr" th:text="|${project.management}《マネジメント》|"></span>
+						<span class="nobr" th:text="|${project.others}《その他》|"></span>
+					 </td>
+					 <!-- 言語/DB/OS -->
+					 <td style="white-space: normal;">
+					 	<div th:if="${projectTechMap != null and projectTechMap[project.project_number] != null}">
+					 		<div th:each="categoryEntry : ${projectTechMap[project.project_number].entrySet()}"><br>
+					 		<span class="nobr"  th:text="'《' + ${categoryEntry.key} + '》'"></span><br>
+					 			<span th:each="tech : ${categoryEntry.value}">
+					 			<span class="nobr"  th:text="${tech.tech_name + ' : ' + usedMonthsMap[project.project_number][tech.tech_name]+ 'ヵ月'}"></span><br>
+					 		</span>
+							</div>
+					 	</div>
+					 </td>
+					 <!-- 利用ツール -->
+					 <td style="white-space: normal;">
+						 <div  th:if="${projectToolMap != null and projectToolMap[project.project_number] != null}">	
+						 	<div th:each="categoryEntry : ${projectToolMap[project.project_number].entrySet()}"><br>
+						 		<span class="nobr" style="white-space: normal;" th:text="'《' + ${categoryEntry.key} + '》'"></span><br>
+						 		<span th:each="tool : ${categoryEntry.value}">
+						 			<span class="nobr" th:text="${tool.tool_name}"></span><br>
+					 	 		</span>
+						 	</div>
+						</div>		   
+					 </td>
+					 <!-- 個人詳細 -->						
+					 <td><span class="project-achievement" th:text="${project.project_achievement}"></span></td>
+					 
+					 
+		             </tr>
+		        </tbody>
+		    </table>
+		 </div>
+		 </section>
+		 
+	<!-------------- 社員ログインチェック ここまで -------------->	 
+	</div>
+
+</body>
+</html>

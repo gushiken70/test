@@ -1,0 +1,265 @@
+/* 横並びラッパー */
+.employee-env-wrapper {
+  display: flex;       /* Flexboxで横並び */
+  gap: 10px;           /* カード間の隙間 */
+  align-items: flex-start;
+  flex-wrap: nowrap;   /* 折り返さず横並び */
+}
+
+/* 左列：名前 + 社員情報を縦並び */
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;      /* 名前と社員情報の間隔 */
+  flex: 1 1 auto; /* 横幅は右列に合わせて自動調整 */
+  min-width: 250px;
+}
+
+/* 名前部分の余白調整 */
+.employee-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* 右列は元のまま */
+.section-env.card {
+  flex: 0 0 200px;   /* 必要に応じて調整 */
+}
+ 
+/* 各カード */
+.employee-env-wrapper .card {
+  display: flex;       /* カード内もFlex対応（オプション） */
+  flex-direction: column;
+  flex: 1 1 auto;      /* 均等に横幅を割り当て */
+  min-width: 250px;    /* 狭くなりすぎない */
+  padding: 6px;
+  background-color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border: 1px solid #ccc;
+  overflow: hidden;
+}
+ 
+/* テーブル共通 */
+.employee-table, .env-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+ 
+.employee-table th, .employee-table td,
+.env-table th, .env-table td {
+  padding: 4px 6px;
+  border: 1px solid #ccc;
+  vertical-align: top;
+  line-height: 1.2;
+}
+ 
+/* ヘッダー */
+.employee-table th, .env-table th {
+  background-color: #546a7b;
+  color: #fff;
+  text-align: left;
+  white-space: nowrap;
+}
+ 
+/* td 内改行 */
+.employee-table td, .env-table td {
+  white-space: pre-line;
+  word-break: break-word;
+}
+ 
+/* === 社員情報 === */
+.section-employee {
+  width: 100%;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+}
+.section-employee .employee-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+}
+.section-employee .employee-table th {
+  background-color: #546a7b;
+  color: #fff;
+  text-align: left;
+  padding: 6px;
+  white-space: nowrap;
+}
+.section-employee .employee-table td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  white-space: pre-line;
+}
+ 
+/* === プロフィール === */
+.section-profile {
+  width: 100%;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+}
+.section-profile .profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+}
+.section-profile .profile-table th {
+  background-color: #546a7b;
+  color: #fff;
+  text-align: left;
+  padding: 6px;
+}
+.section-profile .profile-table td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  overflow-wrap: break-word;
+}
+ 
+/* === 利用ツール === */
+.section-tools {
+  width: 100%;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+}
+.section-tools .tools-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+}
+.section-tools .tools-table th {
+  background-color: #546a7b;
+  color: #fff;
+  text-align: left;
+  padding: 6px;
+}
+.section-tools .tools-table td {
+  border: 1px solid #ccc;
+  padding: 6px;
+  vertical-align: top;
+}
+.section-tools .tools-table td span {
+  display: block;
+}
+ 
+/* 開発環境 & 経験年数カード */
+.section-env.card {
+  flex: 0 0 200px;      /* 横幅を固定または最小幅に */
+  padding: 4px;          /* 内側の余白を減らす */
+  font-size: 12px;       /* フォントを少し小さく */
+}
+ 
+/* テーブルをコンパクトに */
+.env-table th,
+.env-table td {
+  padding: 2px 4px;       /* セル内余白をさらに減らす */
+  line-height: 1.1;       /* 行間も詰める */
+  white-space: nowrap;     /* できるだけ横幅を短く */
+  font-size: 12px;         /* フォント小さめ */
+}
+ 
+/* ヘッダーをコンパクトに */
+.env-table th {
+  background-color: #546a7b;
+  color: #fff;
+  text-align: left;
+}
+/* === プロジェクト一覧 === */
+.section-project {
+  width: 100%;
+  margin-top: 10px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: #333;
+}
+ 
+.section-project .project-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background-color: #fff;
+  border: 1px solid #546a7b;
+}
+ 
+/* ヘッダー */
+.section-project .project-list-table th {
+  background-color: #e9ecef;
+  border: 1px solid #546a7b;
+  text-align: center;
+  padding: 4px 5px;   /* 全体的に余白を減らす */
+  font-weight: 600;
+  color: #333;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+ 
+/* データセル */
+.section-project .project-list-table td {
+  border: 1px solid #546a7b;
+  padding: 2px 4px;    /* 全体的に余白を減らす */
+  vertical-align: top;
+  line-height: 1.2;
+  background-color: #fff;
+  white-space: normal;
+}
+ 
+/* 偶数行の背景色 */
+.section-project .project-list-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+ 
+/* 列幅調整（合計100%で調整） */
+.section-project .project-list-table th:nth-child(1) { width: 2%; }   /* No */
+.section-project .project-list-table th:nth-child(2) { width: 8%; }  /* 期間 */
+.section-project .project-list-table th:nth-child(3) { width: 15%; }  /* 業務（少し広げる） */
+.section-project .project-list-table th:nth-child(4) { width: 8%; }  /* 役割/規模 */
+.section-project .project-list-table th:nth-child(5) { width: 15%; }  /* 作業工程 */
+.section-project .project-list-table th:nth-child(6) { width: 13%; }  /* 環境 */
+.section-project .project-list-table th:nth-child(7) { width: 14%; }  /* ツール */
+.section-project .project-list-table th:nth-child(8) { width: 18%; }  /* 特記事項（少し広げる） */
+ 
+/* 期間列 */
+.section-project .project-list-table td:nth-child(2) {
+  white-space: nowrap;
+  text-align: center;
+}
+ 
+/* 業務列 */
+.section-project .project-list-table td:nth-child(3) {
+  padding: 2px 4px;
+  line-height: 1.2;
+}
+ 
+/* 作業工程（1行ずつ） */
+.section-project .project-list-table td:nth-child(5) .project-step {
+  padding: 2px 0;
+  line-height: 1.2;
+}
+ 
+/* 改ページ防止 */
+.section-project .project-list-table tr,
+.section-project .project-list-table td,
+.section-project .project-list-table th {
+  page-break-inside: avoid;
+}
+ 
+/* 印刷用 */
+@media print {
+  @page { size: landscape; margin: 10mm; }
+ 
+  .section-project .project-list-table {
+    border: 2px solid #000;
+    font-size: 11pt;
+  }
+  .section-project .project-list-table th,
+  .section-project .project-list-table td {
+    border: 1px solid #000;
+    padding: 2px 3px;
+  }
+  .btn, .edit-link, .delete-link {
+    display: none !important;
+  }
+}

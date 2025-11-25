@@ -1,0 +1,111 @@
+/* フォームカード */
+.form-card {
+    background-color: #fff;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-bottom: 16px;
+}
+
+/* ラベル */
+.form-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+/* 入力 */
+.form-card input[type="text"] {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* ボタン */
+button.edit-btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button.edit-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 戻るリンクボタン風 */
+a.back-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #6c757d;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+a.back-btn:hover {
+    background-color: #5a6268;
+}
+
+/* フォームカード */
+.form-card {
+    background-color: #fff;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-bottom: 16px;
+}
+
+/* ラベル */
+.form-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+/* 入力 */
+.form-card input[type="text"] {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* ボタン */
+button.edit-btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button.edit-btn:hover {
+    background-color: #0056b3;
+}
+
+/* 戻るリンクボタン風 */
+a.back-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #6c757d;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+a.back-btn:hover {
+    background-color: #5a6268;
+}

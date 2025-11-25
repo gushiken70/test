@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>社員情報照会</title>
+<link rel="stylesheet" th:href="@{/css/list.css}">
+</head>
+<body>
+	<h1>管理者フォーム</h1>
+	
+	<div th:if="${session.loginMaster != null}">
+	    <p><span th:text="${session.loginMaster.master_name}"></span> さん,ログイン中
+		<a th:href="@{'/masters/master-edit/' + ${session.loginMaster.master_id}}"> /  管理者情報編集</a>
+		<a th:href="@{/masters/master-list}"> /  管理者一覧</a>
+		<a class="logout-link" th:href="@{/masters/newMaster}"> /  管理者新規登録</a>
+		<a th:href="@{/masters/passwordReset}"> /  パスワードリセット申請</a></p>
+		<div th:if="${successMessage}">
+		  <script>
+		    alert("[[${successMessage}]]");
+		  </script>
+		</div>
+	</div>
+	<div class="top-right-buttons">
+	    <a class="new-link" href="/masters/new">新規アカウント作成</a>
+		<a class="btn btn-red" href="/masters/logout" onclick="return confirm('ログアウトしますか？');">ログアウト</a>	
+		<a class="btn btn-blue" href="/masters/settings">設定</a>
+	</div>
+	
+	<p><label><strong>社員情報検索:</strong></label>
+	<input type="text" id="searchInput" placeholder="社員ID または 名前">
+	<button id="searchBtn">検索</button></p>
+	
+	<label><strong>スキルシート一覧:</strong></label> 
+	<table>
+	    <thead>
+	        <tr>
+	            <th>ID</th>
+	            <th>名前</th>
+	            <th>役職＆役割</th>
+	            <th>資格</th>
+	            <th>経験年数</th>
+	            <th>操作</th>
+	        </tr>
+	    </thead>
+	    <tbody id="employeeTableBody">
+	        <tr th:each="emp : ${employees}">
+	            <td class="nobr" th:text="${emp.employee_id}"></td>
+	            <td class="nobr" th:text="${emp.name}"></td>
+	            <td th:text="|${emp.projectType} : ${emp.erole}|"></td>
+	            <td style="white-space: pre-line;" th:text="${emp.skill}"></td>
+	            <td th:text="${emp.years}"></td>
+	            <td>
+	                <a th:href="@{'/employees/skillsheet/' + ${emp.employee_id}}" class="edit-link">参照</a> <br>
+					<a th:href="@{'/masters/deleteFlagMaster/' + ${emp.employee_id}}" class="delete-link" th:data-name="${emp.name}"
+	                     onclick="return confirmDelete(this);">削除</a>
+	            </td>
+	        </tr>
+	    </tbody>
+	</table><br>
+	
+	
+
+		
+		
+	<script>
+	document.getElementById('searchBtn').addEventListener('click', function() {
+		console.log("検索ボタン押されました"); // ←ここが出るか確認
+		const query = document.getElementById('searchInput').value;
+
+		fetch(`/masters/ajax-search?query=${encodeURIComponent(query)}`)
+			.then(response => response.json())
+			.then(data => {
+				const tbody = document.getElementById('employeeTableBody');
+				tbody.innerHTML = ''; // 既存の行を削除
+
+				data.forEach(emp => {
+					const row = document.createElement('tr');
+
+					// 削除リンクのonclickで名前を表示する処理を追加
+					row.innerHTML = `
+						<td class="nobr">${emp.employee_id}</td>
+						<td class="nobr">${emp.name}</td>
+						<td>${emp.projectType} : ${emp.erole}</td>
+						<td style="white-space: pre-line;">${emp.skill}</td>
+						<td>${emp.years}</td>
+						<td>
+							<a href="/employees/skillsheet/${emp.employee_id}" class="edit-link">参照</a> <br>
+							<a href="/masters/deleteFlagMaster/${emp.employee_id}" 
+							   class="delete-link" 
+							   data-name="${emp.name}"
+							   onclick="return confirmDelete(this);">削除</a>
+						</td>
+					`;
+					tbody.appendChild(row);
+				});
+			});
+	});
+
+	// 名前付きで削除確認を表示する関数
+	function confirmDelete(element) {
+		const name = element.getAttribute('data-name');
+		return confirm(`${name} のスキルシートを削除しますか？`);
+	}
+	</script>
+	
+</body>
+</html>

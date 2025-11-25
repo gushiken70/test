@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>トップ</title>
+<link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+	<div class="container">
+	  <h1>スキルシート管理ツール</h1>
+	
+	  <form action="/employees/login" method="post">
+		
+	  <div class="form-box">
+		
+		<div class="form-card">
+	      <label>社員番号</label>
+	      <input type="text" name="employee_id" required>
+		</div>  
+		<div class="form-card"> 
+		  <label>パスワード</label>
+		  	  <input type="password" name="employee_password" required>		
+		</div>
+	      <button type="submit">ログイン</button>
+	    
+		<!--エラーメッセージ-->
+			      <div th:if="${errorMessage}" style="color:red;">
+			        <span th:text="${errorMessage}"></span>
+			     </div><br>
+				 </div>
+				 
+				 <p><a onclick="passCheck(this)">※パスワードを忘れた場合</a></p>
+				 
+	  </form>
+	  
+	  
+	  
+	  <a id="adminLogin" class="back-link" href="/masters/all-list">管理者フォーム</a>
+	  
+	  
+	</div>
+	<script>
+		function passCheck(button) {
+		    const id = window.prompt("IDを入力してください", "");
+
+		    if (id !== null && id.trim() !== "") {
+		        fetch(`/employees/passwordReset/${id}`, { method: 'POST' })
+		            .then(response => response.json())
+		            .then(result => {
+		                if (result === true) {
+		                    alert("パスワードリセット申請をしました");
+		                    location.reload();
+		                } else {
+		                    alert("IDが違います");
+		                }
+		            })
+		            .catch(error => {
+		                alert("通信エラーが発生しました");
+		                console.error(error);
+		            });
+		    } else {
+		        alert("IDが入力されていません");
+		    }
+		}
+	</script>
+</body>
+</html>

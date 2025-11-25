@@ -1,0 +1,139 @@
+<link rel="stylesheet" th:href="@{/css/edit-settings.css}">
+
+<div class="master-page">
+  <div class="container">
+    <h1>ツールマスタ更新</h1>
+
+    <!-- コミュニケーションツール -->
+    <div class="form-card">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <label class="category">コミュニケーションツール：</label>
+        <form th:action="@{'/masters/toolmaster/add/com'}" method="post">
+          <input type="text" name="tool_name" required />
+          <button type="submit">追加</button>
+        </form>
+      </div>
+
+      <div class="tool-group">
+        <label th:each="tool : ${comTools}">
+          <span th:text="${tool.tool_name}"></span>
+          <div class="action-buttons">
+            <a th:href="@{'/masters/toolmaster/edit/' + ${tool.tool_id}}" class="edit-btn">編集</a>
+            <button type="button" class="delete-btn" th:attr="data-id=${tool.tool_id}" onclick="passCheck(this)">削除</button>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- ファイル共有ツール -->
+    <div class="form-card">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <label class="category">ファイル共有ツール：</label>
+        <form th:action="@{'/masters/toolmaster/add/file'}" method="post">
+          <input type="text" name="tool_name" required />
+          <button type="submit">追加</button>
+        </form>
+      </div>
+
+      <div class="tool-group">
+        <label th:each="tool : ${fileTools}">
+          <span th:text="${tool.tool_name}"></span>
+          <div class="action-buttons">
+            <a th:href="@{'/masters/toolmaster/edit/' + ${tool.tool_id}}" class="edit-btn">編集</a>
+            <button type="button" class="delete-btn" th:attr="data-id=${tool.tool_id}" onclick="passCheck(this)">削除</button>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- その他プロジェクト管理ツール -->
+    <div class="form-card">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <label class="category">その他プロジェクト管理ツール：</label>
+        <form th:action="@{'/masters/toolmaster/add/prext'}" method="post">
+          <input type="text" name="tool_name" required />
+          <button type="submit">追加</button>
+        </form>
+      </div>
+
+      <div class="tool-group">
+        <label th:each="tool : ${prextTools}">
+          <span th:text="${tool.tool_name}"></span>
+          <div class="action-buttons">
+            <a th:href="@{'/masters/toolmaster/edit/' + ${tool.tool_id}}" class="edit-btn">編集</a>
+            <button type="button" class="delete-btn" th:attr="data-id=${tool.tool_id}" onclick="passCheck(this)">削除</button>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- 開発関連ツール -->
+    <div class="form-card">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <label class="category">開発関連ツール：</label>
+        <form th:action="@{'/masters/toolmaster/add/connection'}" method="post">
+          <input type="text" name="tool_name" required />
+          <button type="submit">追加</button>
+        </form>
+      </div>
+
+      <div class="tool-group">
+        <label th:each="tool : ${connectionTools}">
+          <span th:text="${tool.tool_name}"></span>
+          <div class="action-buttons">
+            <a th:href="@{'/masters/toolmaster/edit/' + ${tool.tool_id}}" class="edit-btn">編集</a>
+            <button type="button" class="delete-btn" th:attr="data-id=${tool.tool_id}" onclick="passCheck(this)">削除</button>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- その他ツール -->
+    <div class="form-card">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <label class="category">その他ツール：</label>
+        <form th:action="@{'/masters/toolmaster/add/ext'}" method="post">
+          <input type="text" name="tool_name" required />
+          <button type="submit">追加</button>
+        </form>
+      </div>
+
+      <div class="tool-group">
+        <label th:each="tool : ${extTools}">
+          <span th:text="${tool.tool_name}"></span>
+          <div class="action-buttons">
+            <a th:href="@{'/masters/toolmaster/edit/' + ${tool.tool_id}}" class="edit-btn">編集</a>
+            <button type="button" class="delete-btn" th:attr="data-id=${tool.tool_id}" onclick="passCheck(this)">削除</button>
+          </div>
+        </label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function passCheck(button) {
+    const tool_id = button.getAttribute("data-id");
+    const input = window.prompt("削除コードを入力してください", "");
+
+    if (input !== null && input.trim() !== "") {
+      fetch(`/masters/tool-delete/${tool_id}/${input}`)
+        .then(response => response.json())
+        .then(result => {
+          if (result === true) {
+            alert("削除しました");
+            location.reload();
+          } else {
+            alert("削除コードが違います");
+          }
+        })
+        .catch(error => {
+          alert("通信エラーが発生しました");
+          console.error(error);
+        });
+    } else {
+      alert("削除コードが入力されていません");
+    }
+  }
+</script>

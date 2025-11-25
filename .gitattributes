@@ -1,0 +1,14 @@
+# すべてのテキストファイルを自動判定
+* text=auto
+
+# JavaファイルはLFに統一
+*.java text eol=lf
+
+# XMLファイルもLFに統一
+*.xml text eol=lf
+
+# プロパティファイルもLFに統一
+*.properties text eol=lf
+
+# Markdown / READMEもLFに統一
+*.md text eol=lf

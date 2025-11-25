@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ツールマスタ編集</title>
+    <link rel="stylesheet" th:href="@{/css/name-settings.css}">
+</head>
+<body>
+    <h1>ツールマスタ編集</h1>
+
+    <!-- 編集フォーム -->
+    <form th:action="@{'/masters/toolmaster/edit/' + ${tool.tool_id} + '/' + ${tool.category}}" method="post">
+        <div class="form-card">
+            <label class="category">ツール名:</label>
+            <input type="text" name="tool_name" th:value="${tool.tool_name}" required />
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:16px;">
+            <button type="submit" class="edit-btn">更新</button>
+            <a class="back-btn" th:href="@{'/masters/settings?tab=toolSettings'}">一覧に戻る</a>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* 全体 */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f9fa;
+    margin: 20px;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* テーブル */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #ccc; /* テーブル外枠 */
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ccc; /* 各セルに線を引く */
+}
+
+th {
+    background-color: #708090;
+    color: white;
+}
+
+td {
+    background-color: #fff;
+}
+
+/* 行ホバー時の強調 */
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* 改行抑制 */
+.nobr {
+    white-space: nowrap;
+}
+
+/* ボタン風リンク */
+.new-link, .back-link {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: white;
+    margin-right: 5px;
+}
+
+.new-link {
+    background-color: #28a745;
+}
+.new-link:hover {
+    background-color: #218838;
+}
+
+.back-link {
+    background-color: #007bff;
+    margin-top: 15px;
+}
+.back-link:hover {
+    background-color: #0056b3;
+}
+.btn-red { background-color: #dc3545; }
+.btn-red:hover { background-color: #b52a37; }
+
+/* 文字リンク */
+a {
+    text-decoration: none;
+    color: #007bff;
+    margin-right: 5px;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* 編集・削除リンク */
+.edit-link { color: #007bff; }
+.edit-link:hover { text-decoration: underline; }
+
+.delete-link { color: #dc3545; }
+.delete-link:hover { text-decoration: underline; }
+
+/* テーブル文字色統一 */
+table, th, td {
+    color: #333;
+}
+
+/* 右上固定ボタン */
+.top-right-buttons {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.top-right-buttons .new-link,
+.top-right-buttons .back-link {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    color: white;
+    text-decoration: none;
+    margin: 0 !important;
+}
+
+/* 一覧に戻る（青） */
+.top-right-buttons .back-link {
+    background-color: #007bff;
+}
+.top-right-buttons .back-link:hover {
+    background-color: #0056b3;
+}
+
+/* ログアウト（赤） */
+.top-right-buttons a.logout-link {
+    background-color: #dc3545;
+}
+.top-right-buttons a.logout-link:hover {
+    background-color: #c82333;
+}

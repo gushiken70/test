@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>アカウント編集</title>
+    <link rel="stylesheet" th:href="@{/css/edit-form.css}">
+</head>
+<body>
+	
+	<h1>アカウント編集</h1>
+
+	<form id="employeeForm" th:action="@{'/masters/employee-edit/' + ${employee.employee_id}}" method="post">
+
+		<div class="form-card">
+
+		    <!-- 社員番号 -->
+			<label>※社員番号</label>
+					<input type="text" name="new_employee_id" th:value="${employee.employee_id}" required />
+					<div th:if="${errorMessageForID}" style="color:red;">
+					    <span th:text="${errorMessageForID}"></span><br>
+					</div>
+			<!-- 名前 -->
+			<label>※名前</label>
+					<input type="text" name="name" th:value="${employee.name}" required><br>
+				
+		</div>
+		
+		<div class="form-card">
+			
+			<!-- 生年月日 -->
+			<label>※生年月日</label>
+				<input type="date" name="Birthday" th:value="${#dates.format(employee.Birthday, 'yyyy-MM-dd')}" required><br>
+				
+			<!-- 入社日 -->	
+			<label>※入社日</label>
+				<input type="date" name="employee_join" th:value="${#dates.format(employee.employee_join, 'yyyy-MM-dd')}" required><br>
+				
+		</div>
+
+	    <button type="submit">更新</button>
+		
+		<div id="fixed-buttons">
+				    <button type="submit" class="btn update-btn">更新</button>
+				    <a class="btn back-btn" th:href="@{'/employees/skillsheet/' + ${employee.employee_id}}">一覧に戻る</a>
+				</div>
+		
+	</form>
+
+	<a class="back-link" th:href="@{'/employees/skillsheet/' + ${employee.employee_id}}">一覧に戻る</a>
+
+	
+	<script>
+	  document.getElementById('employeeForm').addEventListener('submit', function(event) {
+	    event.preventDefault(); // 一旦フォーム送信を止める
+	    
+	    const input = prompt('更新するには正しいコードを入力してください。');
+	    
+	    if(input === '1234') {
+	      // 正しい値ならそのまま送信を進める
+	      this.submit();
+	    } else {
+	      alert('コードが違います。');
+	      // フォーム送信はキャンセルしたまま
+	    }
+	  });
+	</script>
+</body>
+</html>

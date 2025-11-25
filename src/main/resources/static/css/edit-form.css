@@ -1,0 +1,318 @@
+/* ===== 全体 ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 40px 0;
+    color: #333;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-y: auto;
+    flex-direction: column;
+}
+
+/* 見出し */
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ===== テーブル ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    text-align: left;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* ===== フォーム ===== */
+form {
+    background-color: #fff;
+    padding: 25px 30px;
+    width: 600px;
+    max-width: 90vw;
+    box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.25);
+    border-radius: 5px;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 5px 0 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* ===== ボタン ===== */
+button {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+/* ===== リンク ===== */
+a {
+    text-decoration: none;
+    margin-right: 5px;
+}
+
+.edit-link {
+    color: #007bff;
+}
+
+.edit-link:hover {
+    text-decoration: underline;
+}
+
+.delete-link {
+    color: #dc3545;
+}
+
+.delete-link:hover {
+    text-decoration: underline;
+}
+
+.new-link {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    background-color: #28a745;
+    color: white;
+    border-radius: 4px;
+}
+
+.new-link:hover {
+    background-color: #218838;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 12px;
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+}
+
+.back-link:hover {
+    background-color: #0056b3;
+}
+
+a[href^="/employees/delete"] {
+    color: #dc3545;
+}
+
+a[href^="/employees/delete"]:hover {
+    text-decoration: underline;
+}
+
+/* ===== セレクター (select) ===== */
+.selecter select {
+    background-color: white;
+    border: thin solid #E5E5E5;
+    border-radius: 4px;
+    display: inline-block;
+    font: inherit;
+    line-height: 1.5em;
+    padding: 0.5em 3.5em 0.5em 1em;
+    cursor: pointer;
+    margin: 0;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: 
+        linear-gradient(45deg, transparent 50%, white 50%), 
+        linear-gradient(135deg, white 50%, transparent 50%), 
+        linear-gradient(to right, #E07581, #E07581);
+    background-position: 
+        calc(100% - 20px) calc(1em + 2px), 
+        calc(100% - 15px) calc(1em + 2px), 
+        100% 0;
+    background-size: 5px 5px, 5px 5px, 2.5em 2.5em;
+    background-repeat: no-repeat;
+}
+
+.c-selecter select:focus {
+    background-image: 
+        linear-gradient(45deg, white 50%, transparent 50%), 
+        linear-gradient(135deg, transparent 50%, white 50%), 
+        linear-gradient(to right, gray, gray);
+    background-position: 
+        calc(100% - 15px) 1em, 
+        calc(100% - 20px) 1em, 
+        100% 0;
+    background-size: 5px 5px, 5px 5px, 2.5em 2.5em;
+    background-repeat: no-repeat;
+    border-color: grey;
+    outline: 0;
+}
+
+/* ===== カード風フォームグループ ===== */
+.form-card {
+    background-color: #fdfdfd;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: box-shadow 0.2s ease;
+}
+
+.form-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.form-card label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+/* ===== ツールグループ（カテゴリ別背景・チェックボックス） ===== */
+.tool-group {
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.tool-group label.category {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+    font-size: 16px;
+    color: #2c3e50;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 5px;
+}
+
+/* カテゴリ別背景 */
+.tool-group.com { background: #e8f4fd; border: 1px solid #b6d9f7; }
+.tool-group.file { background: #eaf9f0; border: 1px solid #b7e4c7; }
+.tool-group.prext { background: #fff6e6; border: 1px solid #f5d3a6; }
+.tool-group.connection { background: #f4e9fd; border: 1px solid #d0b6f7; }
+.tool-group.ext { background: #fdf2f2; border: 1px solid #f7b6b6; }
+
+/* ツールオプション（チェックボックス） */
+.tool-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 20px;
+}
+
+.tool-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.js-check {
+    margin-bottom: 15px;
+}
+
+/* 管理者ログインボタン（フォーム下に置く場合） */
+#adminLogin {              
+    background-color: black;
+    color: white;
+    font-weight: bold;
+}
+
+#adminLogin:hover {
+    background-color: #333;
+}
+
+/* 右下固定コンテナ */
+#fixed-buttons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;           /* 横並びにする */
+    gap: 10px;               /* ボタン間の間隔 */
+}
+
+/* 右下固定コンテナ */
+#fixed-buttons {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+/* 右下固定ボタン共通スタイル */
+#fixed-buttons .btn {
+    display: inline-block;
+	padding: 10px 15px;      /* 上下のpaddingで高さを統一、左右は文字数に応じて変化 */
+    font-size: 16px;         /* 文字サイズ統一 */
+    font-weight: bold;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    line-height: 1.2;       /* 高さ調整 */
+    box-sizing: border-box;
+	margin: 0 !important; /* 余白を消す */
+}
+
+/* 更新ボタン（緑） */
+#fixed-buttons .update-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+}
+#fixed-buttons .update-btn:hover {
+    background-color: #218838;
+}
+
+/* 戻るボタン（青） */
+#fixed-buttons .back-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+}
+#fixed-buttons .back-btn:hover {
+    background-color: #0056b3;
+}
